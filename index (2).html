@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Doğum Günün Kutlu Olsun Sevgilim 💖</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Temel Tema ve Font Ayarları */
+        :root {
+            --bg-cream: #FFF8F0;
+            --bg-pink: #FFE4E9;
+            --accent-gold: #D4AF37;
+            --accent-rose: #FF6B8B;
+            --text-dark: #4A3539;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #FFF5F7 0%, #FFE8ED 50%, #FFF3E2 100%);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            touch-action: manipulation;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .font-romantic {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Arka Plan Yüzen Kalpler ve Parıltılar */
+        .floating-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .float-item {
+            position: absolute;
+            bottom: -40px;
+            opacity: 0;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.8) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.6;
+            }
+            85% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-110vh) scale(1.2) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Konuşma Balonu */
+        .speech-bubble {
+            position: relative;
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid #FFB3C1;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(255, 107, 139, 0.18);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 12px 12px 0;
+            border-style: solid;
+            border-color: #FFB3C1 transparent transparent;
+        }
+
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -9px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 10px 10px 0;
+            border-style: solid;
+            border-color: rgba(255, 255, 255, 0.95) transparent transparent;
+            z-index: 1;
+        }
+
+        /* Kedi Animasyonları */
+        .cat-tail {
+            transform-origin: 110px 165px;
+            animation: wagTail 1.8s ease-in-out infinite;
+        }
+
+        @keyframes wagTail {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(22deg); }
+        }
+
+        .cat-arm-busy-left {
+            transform-origin: 65px 125px;
+            animation: busyWorkL 0.6s ease-in-out infinite alternate;
+        }
+
+        .cat-arm-busy-right {
+            transform-origin: 135px 125px;
+            animation: busyWorkR 0.6s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes busyWorkL {
+            0% { transform: translateY(0) rotate(-5deg); }
+            100% { transform: translateY(-8px) rotate(10deg); }
+        }
+
+        @keyframes busyWorkR {
+            0% { transform: translateY(0) rotate(5deg); }
+            100% { transform: translateY(-8px) rotate(-10deg); }
+        }
+
+        /* Panik Titreme Animasyonu */
+        .panic-shake {
+            animation: shake 0.35s ease-in-out infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(-3px) rotate(-1deg); }
+            75% { transform: translateX(3px) rotate(1deg); }
+        }
+
+        /* Ter Damlası ve Ünlem Animasyonu */
+        .sweat-drop {
+            animation: drip 1.2s ease-in-out infinite;
+        }
+
+        @keyframes drip {
+            0% { transform: translateY(0) scale(0.9); opacity: 0.9; }
+            80% { transform: translateY(10px) scale(1); opacity: 0.9; }
+            100% { transform: translateY(14px) scale(0.8); opacity: 0; }
+        }
+
+        .exclaim-pop {
+            animation: popBounce 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards, pulseSmall 1s ease-in-out infinite 0.5s;
+        }
+
+        @keyframes popBounce {
+            0% { transform: scale(0) translateY(10px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        @keyframes pulseSmall {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        /* Mum Alevi Animasyonları */
+        .flame {
+            transform-origin: center bottom;
+            animation: flicker 0.15s ease-in-out infinite alternate;
+            transition: transform 0.6s ease, opacity 0.5s ease;
+        }
+
+        .flame-blown {
+            animation: flickerBlow 0.1s ease-in-out infinite alternate !important;
+            transform: skewX(28deg) scaleY(0.85) translateX(3px) !important;
+        }
+
+        .flame-out {
+            opacity: 0 !important;
+            transform: scale(0) !important;
+            transition: all 0.4s ease;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-2deg); }
+            100% { transform: scale(1.08, 0.95) rotate(2deg); }
+        }
+
+        @keyframes flickerBlow {
+            0% { transform: skewX(26deg) scaleY(0.85) rotate(5deg); }
+            100% { transform: skewX(38deg) scaleY(0.75) rotate(12deg); }
+        }
+
+        /* Duman Efekti */
+        .smoke-puff {
+            opacity: 0;
+            transform: translateY(0) scale(0.5);
+        }
+
+        .smoke-active .smoke-puff {
+            animation: smokeRise 2.2s ease-out forwards;
+        }
+
+        @keyframes smokeRise {
+            0% { opacity: 0.7; transform: translateY(0) scale(0.6); }
+            50% { opacity: 0.4; transform: translateY(-20px) translateX(8px) scale(1.3); }
+            100% { opacity: 0; transform: translateY(-42px) translateX(-5px) scale(1.8); }
+        }
+
+        /* Pasta Uzatma Animasyonu */
+        .cake-zoom-in {
+            animation: zoomCake 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes zoomCake {
+            0% { transform: translateY(30px) scale(0.4); opacity: 0; }
+            100% { transform: translateY(0) scale(1.1); opacity: 1; }
+        }
+
+        /* Dokun Butonu Nabız Efekti */
+        .pulse-btn {
+            animation: softPulse 2s ease-in-out infinite;
+            box-shadow: 0 8px 25px rgba(255, 107, 139, 0.35);
+        }
+
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 8px 25px rgba(255, 107, 139, 0.35); }
+            50% { transform: scale(1.06); box-shadow: 0 12px 32px rgba(255, 107, 139, 0.55); }
+        }
+
+        /* Lale Buketi Açılış Animasyonu */
+        .tulip-sway {
+            transform-origin: bottom center;
+            animation: gentleSway 3.5s ease-in-out infinite;
+        }
+
+        @keyframes gentleSway {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+
+        /* Mektup Kartı Animasyonu */
+        .letter-reveal {
+            animation: slideUpFade 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes slideUpFade {
+            0% { opacity: 0; transform: translateY(40px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Konfeti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Görünüm Geçişleri */
+        .stage-hidden {
+            display: none !important;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-4 relative select-none">
+
+    <!-- Arka Plan Yüzen Kalpler ve Parıltılar -->
+    <div class="floating-bg" id="floating-bg"></div>
+
+    <!-- Konfeti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Ana Konteyner -->
+    <main class="relative z-10 w-full max-w-md flex flex-col items-center justify-center min-h-[82vh]">
+
+        <!-- Konuşma Balonu Alanı -->
+        <div id="bubble-container" class="h-24 flex items-end justify-center mb-3 w-full px-4">
+            <div id="speech-bubble" class="speech-bubble px-5 py-3 text-center opacity-0 transform scale-75 pointer-events-none max-w-xs">
+                <p id="bubble-text" class="font-semibold text-base sm:text-lg text-[#5C3A41] leading-snug"></p>
+            </div>
+        </div>
+
+        <!-- İnteraktif Sahne (Aşama 1, 2, 3) -->
+        <div id="cat-stage" class="relative w-full flex flex-col items-center justify-center cursor-pointer transition-transform duration-300 active:scale-95" role="button" aria-label="Kediye dokun">
+            
+            <!-- AŞAMA 1: ARKASI DÖNÜK KEDİ (Hazırlık Aşaması) -->
+            <div id="cat-back" class="w-64 h-64 sm:w-72 sm:h-72 relative flex items-center justify-center">
+                <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-xl">
+                    <!-- Zemin Gölgesi -->
+                    <ellipse cx="110" cy="195" rx="75" ry="14" fill="rgba(212, 165, 175, 0.35)" />
+
+                    <!-- Önündeki Masa / Hediye Kutusu (Kısmen görünüyor) -->
+                    <g transform="translate(0, 5)">
+                        <rect x="42" y="138" width="136" height="50" rx="10" fill="#FDE2E4" stroke="#E8B4BC" stroke-width="2.5"/>
+                        <rect x="35" y="132" width="150" height="14" rx="7" fill="#FFF0F3" stroke="#E8B4BC" stroke-width="2.5"/>
+                        <!-- Küçük Hediye Paketi -->
+                        <rect x="132" y="108" width="32" height="26" rx="4" fill="#FFD166" stroke="#E6B800" stroke-width="1.5"/>
+                        <rect x="145" y="108" width="6" height="26" fill="#FF6B8B"/>
+                        <rect x="132" y="118" width="32" height="6" fill="#FF6B8B"/>
+                        <!-- Gizlice Hazırlanan Küçük Pasta Silueti -->
+                        <rect x="56" y="114" width="38" height="20" rx="5" fill="#FFF5E4" stroke="#E6C9A8" stroke-width="1.5"/>
+                        <path d="M56 119 Q65 126 75 119 Q85 126 94 119" fill="none" stroke="#FF8FA3" stroke-width="4" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- Sallanan Kuyruk -->
+                    <path class="cat-tail" d="M110 165 Q148 155 152 122 Q154 110 145 112 Q138 114 140 128 Q138 148 110 156 Z" fill="#F4A261" stroke="#D98236" stroke-width="2.5" stroke-linejoin="round"/>
+
+                    <!-- Meşgul Sol Kol -->
+                    <g class="cat-arm-busy-left">
+                        <ellipse cx="70" cy="122" rx="14" ry="20" transform="rotate(28 70 122)" fill="#F4A261" stroke="#D98236" stroke-width="2.5"/>
+                    </g>
+
+                    <!-- Meşgul Sağ Kol -->
+                    <g class="cat-arm-busy-right">
+                        <ellipse cx="150" cy="122" rx="14" ry="20" transform="rotate(-28 150 122)" fill="#F4A261" stroke="#D98236" stroke-width="2.5"/>
+                    </g>
+
+                    <!-- Kedi Gövdesi (Arkadan) -->
+                    <path d="M72 178 C65 140, 74 110, 110 110 C146 110, 155 140, 148 178 C144 190, 76 190, 72 178 Z" fill="#F4A261" stroke="#D98236" stroke-width="2.5"/>
+                    <!-- Sırt Çizgileri -->
+                    <path d="M98 122 Q110 127 122 122" fill="none" stroke="#D98236" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M94 136 Q110 142 126 136" fill="none" stroke="#D98236" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M97 150 Q110 155 123 150" fill="none" stroke="#D98236" stroke-width="3.5" stroke-linecap="round"/>
+
+                    <!-- Kulakların Arkası -->
+                    <path d="M74 78 L66 40 Q82 48 94 64 Z" fill="#E76F51" stroke="#D98236" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M146 78 L154 40 Q138 48 126 64 Z" fill="#E76F51" stroke="#D98236" stroke-width="2.5" stroke-linejoin="round"/>
+
+                    <!-- Kafa (Arkadan) -->
+                    <circle cx="110" cy="88" r="38" fill="#F4A261" stroke="#D98236" stroke-width="2.5"/>
+                    <!-- Kafa Üstü Tatlı Şeritler -->
+                    <path d="M110 52 L110 66" stroke="#D98236" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M98 55 L102 67" stroke="#D98236" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M122 55 L118 67" stroke="#D98236" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <!-- AŞAMA 2: PANİK OLMUŞ KEDİ (Bize Dönmüş) -->
+            <div id="cat-panic" class="w-64 h-64 sm:w-72 sm:h-72 relative flex items-center justify-center stage-hidden">
+                <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-xl panic-shake">
+                    <!-- Zemin Gölgesi -->
+                    <ellipse cx="110" cy="195" rx="68" ry="12" fill="rgba(212, 165, 175, 0.35)" />
+
+                    <!-- Ünlem İkonu (!) -->
+                    <g class="exclaim-pop" transform="translate(158, 22)">
+                        <rect x="0" y="0" width="12" height="28" rx="6" fill="#FF4D6D"/>
+                        <circle cx="6" cy="38" r="6" fill="#FF4D6D"/>
+                    </g>
+
+                    <!-- Sallanan Kuyruk -->
+                    <path class="cat-tail" d="M142 162 Q175 150 170 118 Q168 108 160 112 Q155 115 158 126 Q160 144 138 154 Z" fill="#F4A261" stroke="#D98236" stroke-width="2.5"/>
+
+                    <!-- Panikle Kalkmış Kollar -->
+                    <ellipse cx="64" cy="134" rx="13" ry="22" transform="rotate(42 64 134)" fill="#F4A261" stroke="#D98236" stroke-width="2.5"/>
+                    <ellipse cx="156" cy="134" rx="13" ry="22" transform="rotate(-42 156 134)" fill="#F4A261" stroke="#D98236" stroke-width="2.5"/>
+
+                    <!-- Gövde -->
+                    <path d="M72 178 C66 142, 74 114, 110 114 C146 114, 154 142, 148 178 C144 190, 76 190, 72 178 Z" fill="#F4A261" stroke="#D98236" stroke-width="2.5"/>
+                    <!-- Göbek -->
+                    <ellipse cx="110" cy="156" rx="22" ry="26" fill="#FFF1E6"/>
+
+                    <!-- Patiler -->
+                    <ellipse cx="90" cy="186" rx="14" ry="8" fill="#FFF1E6" stroke="#D98236" stroke-width="2"/>
+                    <ellipse cx="130" cy="186" rx="14" ry="8" fill="#FFF1E6" stroke="#D98236" stroke-width="2"/>
+
+                    <!-- Panikten Yana Yatmış Kulaklar -->
+                    <g transform="rotate(-18 76 74)">
+                        <path d="M72 80 L58 46 Q78 52 94 68 Z" fill="#F4A261" stroke="#D98236" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M74 74 L65 54 Q76 58 86 68 Z" fill="#FFB3C1"/>
+                    </g>
+                    <g transform="rotate(18 144 74)">
+                        <path d="M148 80 L162 46 Q142 52 126 68 Z" fill="#F4A261" stroke="#D98236" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M146 74 L155 54 Q144 58 134 68 Z" fill="#FFB3C1"/>
+                    </g>
+
+                    <!-- Kafa -->
+                    <circle cx="110" cy="92" r="40" fill="#F4A261" stroke="#D98236" stroke-width="2.5"/>
+
+                    <!-- Şaşkın Büyük Gözler -->
+                    <circle cx="92" cy="88" r="11" fill="#FFFFFF" stroke="#4A3539" stroke-width="2"/>
+                    <circle cx="92" cy="88" r="4" fill="#2B1B1E"/>
+                    <circle cx="94" cy="86" r="1.5" fill="#FFFFFF"/>
+
+                    <circle cx="128" cy="88" r="11" fill="#FFFFFF" stroke="#4A3539" stroke-width="2"/>
+                    <circle cx="128" cy="88" r="4" fill="#2B1B1E"/>
+                    <circle cx="130" cy="86" r="1.5" fill="#FFFFFF"/>
+
+                    <!-- Pembe Yanaklar -->
+                    <ellipse cx="78" cy="100" rx="7" ry="4" fill="#FF8FA3" opacity="0.7"/>
+                    <ellipse cx="142" cy="100" rx="7" ry="4" fill="#FF8FA3" opacity="0.7"/>
+
+                    <!-- Küçük Burun -->
+                    <polygon points="106,96 114,96 110,101" fill="#FF6B8B"/>
+
+                    <!-- Şaşkın Açık Ağız (O) -->
+                    <ellipse cx="110" cy="110" rx="6" ry="7" fill="#4A3539"/>
+                    <ellipse cx="110" cy="112" rx="4" ry="3.5" fill="#FF6B8B"/>
+
+                    <!-- Bıyıklar -->
+                    <g stroke="#4A3539" stroke-width="1.5" stroke-linecap="round" opacity="0.6">
+                        <line x1="68" y1="95" x2="54" y2="92"/>
+                        <line x1="68" y1="100" x2="54" y2="102"/>
+                        <line x1="152" y1="95" x2="166" y2="92"/>
+                        <line x1="152" y1="100" x2="166" y2="102"/>
+                    </g>
+
+                    <!-- Ter Damlası -->
+                    <path class="sweat-drop" d="M138 56 Q146 68 138 74 Q130 68 138 56 Z" fill="#64B5F6" stroke="#1E88E5" stroke-width="1"/>
+                </svg>
+            </div>
+
+            <!-- AŞAMA 3: MUTLU KEDİ VE PASTA -->
+            <div id="cat-happy" class="w-72 h-72 sm:w-80 sm:h-80 relative flex items-center justify-center stage-hidden">
+                <svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-xl">
+                    <!-- Zemin Gölgesi -->
+                    <ellipse cx="120" cy="212" rx="75" ry="12" fill="rgba(212, 165, 175, 0.35)" />
+
+                    <!-- Mutlu Kedi (Hafif Arkada) -->
+                    <g transform="translate(10, -10)">
+                        <!-- Kulaklar -->
+                        <path d="M72 78 L62 40 Q82 46 96 64 Z" fill="#F4A261" stroke="#D98236" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M74 72 L68 50 Q80 54 88 65 Z" fill="#FFB3C1"/>
+                        <path d="M148 78 L158 40 Q138 46 124 64 Z" fill="#F4A261" stroke="#D98236" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M146 72 L152 50 Q140 54 132 65 Z" fill="#FFB3C1"/>
+
+                        <!-- Gövde -->
+                        <path d="M72 178 C66 142, 74 114, 110 114 C146 114, 154 142, 148 178 C144 190, 76 190, 72 178 Z" fill="#F4A261" stroke="#D98236" stroke-width="2.5"/>
+                        <ellipse cx="110" cy="156" rx="22" ry="26" fill="#FFF1E6"/>
+
+                        <!-- Kafa -->
+                        <circle cx="110" cy="90" r="40" fill="#F4A261" stroke="#D98236" stroke-width="2.5"/>
+
+                        <!-- Mutlu Gülümseyen Gözler (^ ^) -->
+                        <path d="M84 88 Q92 78 100 88" fill="none" stroke="#4A3539" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M120 88 Q128 78 136 88" fill="none" stroke="#4A3539" stroke-width="3.5" stroke-linecap="round"/>
+
+                        <!-- Allıklar -->
+                        <ellipse cx="78" cy="98" rx="8" ry="4.5" fill="#FF8FA3" opacity="0.75"/>
+                        <ellipse cx="142" cy="98" rx="8" ry="4.5" fill="#FF8FA3" opacity="0.75"/>
+
+                        <!-- Burun & Tatlı Gülüş (w) -->
+                        <polygon points="106,94 114,94 110,99" fill="#FF6B8B"/>
+                        <path d="M101 102 Q105.5 109 110 102 Q114.5 109 119 102" fill="none" stroke="#4A3539" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+
+                    <!-- Doğum Günü Pastası (Büyüyerek Öne Gelir) -->
+                    <g id="birthday-cake" class="cake-zoom-in" transform-origin="120 165">
+                        <!-- Tabağı -->
+                        <ellipse cx="120" cy="196" rx="68" ry="14" fill="#FFFFFF" stroke="#E5D5C5" stroke-width="2.5"/>
+                        
+                        <!-- Pastayı Tutan Patiler -->
+                        <ellipse cx="56" cy="184" rx="14" ry="10" fill="#F4A261" stroke="#D98236" stroke-width="2"/>
+                        <ellipse cx="184" cy="184" rx="14" ry="10" fill="#F4A261" stroke="#D98236" stroke-width="2"/>
+
+                        <!-- Pasta Alt Kat -->
+                        <rect x="66" y="148" width="108" height="44" rx="8" fill="#FFF3E0" stroke="#E0C3A3" stroke-width="2"/>
+                        <!-- Çilekli Krema Akışı -->
+                        <path d="M66 154 C66 144, 174 144, 174 154 L174 166 Q160 176 148 164 Q134 178 120 166 Q106 178 92 164 Q80 176 66 166 Z" fill="#FF8FA3"/>
+                        <!-- Süsleme Noktaları -->
+                        <circle cx="88" cy="180" r="3" fill="#FFD166"/>
+                        <circle cx="120" cy="183" r="3" fill="#FFD166"/>
+                        <circle cx="152" cy="180" r="3" fill="#FFD166"/>
+
+                        <!-- Mum 1 (Sol) -->
+                        <rect x="92" y="120" width="8" height="26" rx="3" fill="#FFD166" stroke="#E6B800" stroke-width="1"/>
+                        <!-- Mum 2 (Orta) -->
+                        <rect x="116" y="114" width="8" height="32" rx="3" fill="#A0C4FF" stroke="#6C9CEB" stroke-width="1"/>
+                        <!-- Mum 3 (Sağ) -->
+                        <rect x="140" y="120" width="8" height="26" rx="3" fill="#FFADAD" stroke="#E68080" stroke-width="1"/>
+
+                        <!-- Alevler ve Duman Grubu -->
+                        <g id="candles-group">
+                            <!-- Fitiller -->
+                            <line x1="96" y1="120" x2="96" y2="115" stroke="#4A3539" stroke-width="2"/>
+                            <line x1="120" y1="114" x2="120" y2="109" stroke="#4A3539" stroke-width="2"/>
+                            <line x1="144" y1="120" x2="144" y2="115" stroke="#4A3539" stroke-width="2"/>
+
+                            <!-- Alev 1 -->
+                            <path class="flame" d="M96 95 Q104 106 96 115 Q88 106 96 95 Z" fill="#FF9F1C"/>
+                            <path class="flame" d="M96 102 Q100 109 96 114 Q92 109 96 102 Z" fill="#FFF3B0"/>
+
+                            <!-- Alev 2 -->
+                            <path class="flame" d="M120 88 Q128 100 120 109 Q112 100 120 88 Z" fill="#FF9F1C"/>
+                            <path class="flame" d="M120 96 Q124 103 120 108 Q116 103 120 96 Z" fill="#FFF3B0"/>
+
+                            <!-- Alev 3 -->
+                            <path class="flame" d="M144 95 Q152 106 144 115 Q136 106 144 95 Z" fill="#FF9F1C"/>
+                            <path class="flame" d="M144 102 Q148 109 144 114 Q140 109 144 102 Z" fill="#FFF3B0"/>
+
+                            <!-- Dumanlar (Üfleyince görünür) -->
+                            <g id="smoke-group">
+                                <circle class="smoke-puff" cx="96" cy="112" r="5" fill="#CFCFCF"/>
+                                <circle class="smoke-puff" cx="120" cy="106" r="6" fill="#CFCFCF" style="animation-delay: 0.1s"/>
+                                <circle class="smoke-puff" cx="144" cy="112" r="5" fill="#CFCFCF" style="animation-delay: 0.2s"/>
+                            </g>
+                        </g>
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Kutlama Mesajı (Mumlar Sönünce Çıkar) -->
+        <div id="birthday-message" class="text-center mt-2 stage-hidden fade-in px-2">
+            <h1 class="font-romantic text-4xl sm:text-5xl text-[#E04F6D] drop-shadow-sm leading-tight">
+                Doğum günün kutlu olsun sevgilim 💖
+            </h1>
+            <p class="text-sm sm:text-base text-[#7A5259] mt-2 font-medium">
+                Dileğin gerçekleşsin birtanem...
+            </p>
+        </div>
+
+        <!-- Ana Etkileşim Butonu ("Dokun" / "Hediye için tıkla") -->
+        <div class="mt-6 h-16 flex items-center justify-center">
+            <button id="action-btn" class="pulse-btn bg-gradient-to-r from-[#FF6B8B] to-[#FF8FA3] text-white font-bold text-lg px-9 py-3.5 rounded-full tracking-wide transition-all duration-300 active:scale-95 border-2 border-white/60">
+                Dokun ✨
+            </button>
+
+            <button id="gift-btn" class="stage-hidden pulse-btn bg-gradient-to-r from-[#D4AF37] via-[#F2C94C] to-[#D4AF37] text-[#4A3539] font-bold text-lg px-8 py-3.5 rounded-full tracking-wide transition-all duration-300 active:scale-95 border-2 border-white/80">
+                Hediye için tıkla 🎁
+            </button>
+        </div>
+
+        <!-- AŞAMA 4: LALE BUKETİ VE AŞK MEKTUBU -->
+        <div id="gift-stage" class="stage-hidden w-full flex flex-col items-center justify-center fade-in">
+            
+            <!-- Animasyonlu Lale Buketi -->
+            <div class="w-56 h-56 sm:w-64 sm:h-64 tulip-sway mb-2 relative">
+                <svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-lg">
+                    <!-- Arka Yeşil Yapraklar -->
+                    <path d="M120 205 Q80 155 68 100 Q98 135 120 185 Z" fill="#52B788"/>
+                    <path d="M120 205 Q160 155 172 100 Q142 135 120 185 Z" fill="#52B788"/>
+                    <path d="M120 205 Q102 140 105 90 Q122 130 120 190 Z" fill="#40916C"/>
+                    <path d="M120 205 Q138 140 135 90 Q118 130 120 190 Z" fill="#40916C"/>
+
+                    <!-- Saplar -->
+                    <path d="M120 205 Q100 155 86 105" fill="none" stroke="#2D6A4F" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M120 205 Q140 155 154 105" fill="none" stroke="#2D6A4F" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M120 205 Q120 140 120 75" fill="none" stroke="#2D6A4F" stroke-width="5.5" stroke-linecap="round"/>
+
+                    <!-- Sol Pembe Lale -->
+                    <g transform="translate(86, 98) rotate(-18)">
+                        <path d="M0 10 C-18 8, -22 -18, -14 -30 Q-6 -20 0 -10 Z" fill="#FF8FA3"/>
+                        <path d="M0 10 C18 8, 22 -18, 14 -30 Q6 -20 0 -10 Z" fill="#FF8FA3"/>
+                        <path d="M-12 8 C-14 -16, 0 -38, 0 -38 C0 -38, 14 -16, 12 8 Q0 16 -12 8 Z" fill="#FF5D8F"/>
+                    </g>
+
+                    <!-- Sağ Beyaz/Krem Lale -->
+                    <g transform="translate(154, 98) rotate(18)">
+                        <path d="M0 10 C-18 8, -22 -18, -14 -30 Q-6 -20 0 -10 Z" fill="#FFF0F3" stroke="#E8B4BC" stroke-width="1"/>
+                        <path d="M0 10 C18 8, 22 -18, 14 -30 Q6 -20 0 -10 Z" fill="#FFF0F3" stroke="#E8B4BC" stroke-width="1"/>
+                        <path d="M-12 8 C-14 -16, 0 -38, 0 -38 C0 -38, 14 -16, 12 8 Q0 16 -12 8 Z" fill="#FFFFFF" stroke="#E8B4BC" stroke-width="1"/>
+                    </g>
+
+                    <!-- Orta Kırmızı Lale -->
+                    <g transform="translate(120, 74)">
+                        <path d="M0 12 C-20 10, -24 -20, -16 -34 Q-6 -22 0 -10 Z" fill="#E63946"/>
+                        <path d="M0 12 C20 10, 24 -20, 16 -34 Q6 -22 0 -10 Z" fill="#E63946"/>
+                        <path d="M-14 10 C-16 -18, 0 -42, 0 -42 C0 -42, 16 -18, 14 10 Q0 18 -14 10 Z" fill="#D90429"/>
+                    </g>
+
+                    <!-- Buket Kağıdı ve Altın Kurdele -->
+                    <polygon points="84,160 156,160 132,218 108,218" fill="#FDE2E4" stroke="#E8B4BC" stroke-width="2"/>
+                    <path d="M84 160 Q120 176 156 160" fill="none" stroke="#E8B4BC" stroke-width="2"/>
+                    <!-- Kurdele -->
+                    <rect x="96" y="182" width="48" height="10" rx="5" fill="#D4AF37"/>
+                    <circle cx="120" cy="187" r="6" fill="#F2C94C" stroke="#B8860B" stroke-width="1.5"/>
+                </svg>
+            </div>
+
+            <!-- Romantik Aşk Mektubu Kartı -->
+            <div class="letter-reveal w-full bg-white/95 backdrop-blur-sm border-2 border-[#FFD1DC] rounded-3xl p-6 sm:p-8 shadow-[0_15px_40px_rgba(255,107,139,0.2)] relative">
+                <!-- Üst Dekoratif Kalp Mühür -->
+                <div class="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 bg-gradient-to-br from-[#FF6B8B] to-[#D90429] rounded-full flex items-center justify-center shadow-md border-2 border-white">
+                    <span class="text-white text-lg">💌</span>
+                </div>
+
+                <h2 class="font-romantic text-3xl sm:text-4xl text-[#D94A6A] text-center mt-2 mb-4">
+                    İyi ki doğdun sevgilim,
+                </h2>
+
+                <p class="text-[#5C3A41] text-sm sm:text-base leading-relaxed text-center font-medium space-y-3">
+                    Hayatıma girdiğin günden beri her şey daha güzel, daha anlamlı. Gülüşün en kötü günümü bile aydınlatıyor, yanında kendimi her zaman en şanslı insan gibi hissediyorum.<br><br>
+                    Nice güzel anılar biriktireceğimiz, el ele güleceğimiz, seninle yeni yıllara girmek dileğiyle...<br><br>
+                    <span class="font-romantic text-2xl sm:text-3xl text-[#E04F6D] block mt-2">
+                        İyi ki varsın, seni çok seviyorum ❤️
+                    </span>
+                </p>
+
+                <!-- Tekrar İzle Butonu -->
+                <div class="mt-6 flex justify-center">
+                    <button id="replay-btn" class="text-xs sm:text-sm text-[#B87D89] hover:text-[#E04F6D] font-semibold underline underline-offset-4 transition-colors">
+                        Sürprizi baştan izle ↺
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Durum Yönetimi
+        let currentStep = 0; // 0: Arkası dönük, 1: Panik, 2: Pasta & Üfle, 3: Bitti/Hediye hazır
+        let blowTimer1 = null;
+        let blowTimer2 = null;
+
+        // DOM Elemanları
+        const catStage = document.getElementById('cat-stage');
+        const catBack = document.getElementById('cat-back');
+        const catPanic = document.getElementById('cat-panic');
+        const catHappy = document.getElementById('cat-happy');
+        const actionBtn = document.getElementById('action-btn');
+        const giftBtn = document.getElementById('gift-btn');
+        const speechBubble = document.getElementById('speech-bubble');
+        const bubbleText = document.getElementById('bubble-text');
+        const birthdayMessage = document.getElementById('birthday-message');
+        const giftStage = document.getElementById('gift-stage');
+        const bubbleContainer = document.getElementById('bubble-container');
+        const replayBtn = document.getElementById('replay-btn');
+        const candlesGroup = document.getElementById('candles-group');
+        const flames = document.querySelectorAll('.flame');
+
+        // Arka Plan Yüzen Kalpler ve Parıltılar Oluştur
+        function createFloatingBackground() {
+            const bg = document.getElementById('floating-bg');
+            const symbols = ['💖', '💗', '✨', '🌸', '💕', '⭐'];
+            for (let i = 0; i < 22; i++) {
+                const el = document.createElement('div');
+                el.className = 'float-item';
+                el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (Math.random() * 16 + 12) + 'px';
+                el.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                el.style.animationDelay = (Math.random() * 10) + 's';
+                bg.appendChild(el);
+            }
+        }
+
+        // Konuşma Balonunu Göster / Güncelle
+        function showBubble(text) {
+            bubbleText.textContent = text;
+            speechBubble.style.opacity = '1';
+            speechBubble.style.transform = 'scale(1)';
+        }
+
+        function hideBubble() {
+            speechBubble.style.opacity = '0';
+            speechBubble.style.transform = 'scale(0.75)';
+        }
+
+        // Ana Tıklama / Dokunma Akışı
+        function handleStepAdvance() {
+            if (currentStep === 0) {
+                // 1. Dokunuş: Panik Anı
+                currentStep = 1;
+                catBack.classList.add('stage-hidden');
+                catPanic.classList.remove('stage-hidden');
+                catPanic.classList.add('fade-in');
+                showBubble('Eyvah, yakalandım! Aaa, daha bitmemişti ki... 😅');
+                actionBtn.textContent = 'Dokun 💗';
+            } else if (currentStep === 1) {
+                // 2. Dokunuş: Pastayı Uzatma ve Üfleme Başlangıcı
+                currentStep = 2;
+                catPanic.classList.add('stage-hidden');
+                catHappy.classList.remove('stage-hidden');
+                catHappy.classList.add('fade-in');
+                actionBtn.classList.add('stage-hidden');
+                showBubble('Üfle! 🎂');
+
+                // Tam 3 saniye sonra: "Daha sert üfle!"
+                blowTimer1 = setTimeout(() => {
+                    showBubble('Daha sert üfle! 🌬️✨');
+                    flames.forEach(flame => flame.classList.add('flame-blown'));
+
+                    // Bir 3 saniye daha sonra: Mumlar sönsün, konfeti patlasın
+                    blowTimer2 = setTimeout(() => {
+                        currentStep = 3;
+                        flames.forEach(flame => {
+                            flame.classList.remove('flame-blown');
+                            flame.classList.add('flame-out');
+                        });
+                        candlesGroup.classList.add('smoke-active');
+                        hideBubble();
+                        birthdayMessage.classList.remove('stage-hidden');
+                        giftBtn.classList.remove('stage-hidden');
+                        launchConfetti();
+                    }, 3000);
+                }, 3000);
+            }
+        }
+
+        // 3. Dokunuş: Hediye (Laleler ve Aşk Mektubu)
+        giftBtn.addEventListener('click', () => {
+            catStage.classList.add('stage-hidden');
+            bubbleContainer.classList.add('stage-hidden');
+            birthdayMessage.classList.add('stage-hidden');
+            giftBtn.classList.add('stage-hidden');
+            giftStage.classList.remove('stage-hidden');
+            launchConfetti();
+        });
+
+        // Baştan İzle
+        replayBtn.addEventListener('click', () => {
+            clearTimeout(blowTimer1);
+            clearTimeout(blowTimer2);
+            currentStep = 0;
+
+            giftStage.classList.add('stage-hidden');
+            catStage.classList.remove('stage-hidden');
+            bubbleContainer.classList.remove('stage-hidden');
+            catBack.classList.remove('stage-hidden');
+            catPanic.classList.add('stage-hidden');
+            catHappy.classList.add('stage-hidden');
+            birthdayMessage.classList.add('stage-hidden');
+            giftBtn.classList.add('stage-hidden');
+            actionBtn.classList.remove('stage-hidden');
+            actionBtn.textContent = 'Dokun ✨';
+            hideBubble();
+
+            // Mumları ve dumanı sıfırla
+            candlesGroup.classList.remove('smoke-active');
+            flames.forEach(flame => {
+                flame.classList.remove('flame-blown', 'flame-out');
+            });
+        });
+
+        // Hem kediye hem butona tıklanabilsin
+        catStage.addEventListener('click', handleStepAdvance);
+        actionBtn.addEventListener('click', handleStepAdvance);
+
+        // --- Konfeti Efekti (Canvas) ---
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let confettiPieces = [];
+        let animationId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function launchConfetti() {
+            const colors = ['#FF6B8B', '#FFD166', '#FF8FA3', '#FFFFFF', '#D4AF37', '#A0C4FF'];
+            for (let i = 0; i < 120; i++) {
+                confettiPieces.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    w: Math.random() * 10 + 5,
+                    h: Math.random() * 6 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedY: Math.random() * 3 + 2.5,
+                    speedX: Math.random() * 2 - 1,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: Math.random() * 6 - 3
+                });
+            }
+            if (!animationId) {
+                animateConfetti();
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confettiPieces.forEach((p, index) => {
+                p.y += p.speedY;
+                p.x += p.speedX;
+                p.rotation += p.rotationSpeed;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                ctx.restore();
+
+                if (p.y > canvas.height + 20) {
+                    confettiPieces.splice(index, 1);
+                }
+            });
+
+            if (confettiPieces.length > 0) {
+                animationId = requestAnimationFrame(animateConfetti);
+            } else {
+                animationId = null;
+            }
+        }
+
+        // Başlangıçta arka planı başlat
+        window.onload = function() {
+            createFloatingBackground();
+        };
+    </script>
+</body>
+</html>
